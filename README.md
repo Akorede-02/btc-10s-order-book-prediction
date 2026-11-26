@@ -39,7 +39,18 @@ python -m pytest -q
 
 Open `btc_10_forecast_cleaned.ipynb` in a notebook editor, select this environment as the Python kernel, and run all cells from the project root. For a browser interface, install JupyterLab separately with `python -m pip install jupyterlab`, then run `jupyter lab`.
 
-Raw datasets are intentionally excluded. Obtain the original top-five snapshot exports from your data provider with appropriate access, create `data_btc/`, and place these files there:
+### Dataset source
+
+The original data provider is [Tardis.dev](https://tardis.dev/), using Binance USDT Futures (`binance-futures`) BTCUSDT top-five order-book snapshots (`book_snapshot_5`). See the [downloadable CSV documentation](https://docs.tardis.dev/downloadable-csv-files) and [Binance Futures data coverage](https://docs.tardis.dev/historical-data-details/binance-futures). The provider documents free access to historical datasets for the first day of each month.
+
+| Trading date (UTC) | Download |
+|---|---|
+| 2026-08-01 | [BTCUSDT.csv.gz](https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2026/08/01/BTCUSDT.csv.gz) |
+| 2026-09-01 | [BTCUSDT.csv.gz](https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2026/09/01/BTCUSDT.csv.gz) |
+| 2026-10-01 | [BTCUSDT.csv.gz](https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2026/10/01/BTCUSDT.csv.gz) |
+| 2026-11-01 | [BTCUSDT.csv.gz](https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2026/11/01/BTCUSDT.csv.gz) |
+
+Raw datasets are intentionally excluded. Create `data_btc/` in the project root, download the files individually and rename each compressed CSV to its corresponding local filename (the notebook expects these exact names):
 
 ```text
 BTCUSDT_book_snapshot_5_2026-08-01.csv.gz
